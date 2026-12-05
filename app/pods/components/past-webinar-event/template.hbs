@@ -20,11 +20,11 @@
     {{did-insert this.onInsertAccordion}}
   >
     <div class='content'>
-      <h4>{{t 'Who should watch' 'webinars.6'}}</h4>
-      {{markdown (t @webinar.audience 'webinars.15' @webinar.id)}}
-
       <h4>{{t 'Topic' 'webinars.7'}}</h4>
       {{markdown (t @webinar.topic 'webinars.16' @webinar.id)}}
+
+      <h4>{{t 'Who should watch' 'webinars.6'}}</h4>
+      {{markdown (t @webinar.audience 'webinars.15' @webinar.id)}}
 
       <h4>{{t 'Speaker' 'webinars.8'}}</h4>
       <div class='host'>
