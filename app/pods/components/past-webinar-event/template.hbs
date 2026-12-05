@@ -7,26 +7,11 @@
   </h3>
 
   <div class='video'>
-    {{#if @webinar.image}}
-      <ResponsiveImage
-        @path={{@webinar.image.path}}
-        @variations={{@webinar.image.variations}}
-        @caption={{@webinar.image.caption}}
-        @alt={{@webinar.image.alt}}
-      />
-    {{/if}}
-
-    <div class='cta'>
-      {{#if @webinar.video}}
-        <Button
-          @route='webinars.watch'
-          @model={{@webinar.id}}
-          @text={{t 'Watch replay' 'webinars.5'}}
-          @icon='play'
-          @theme='primary medium orange icon-left'
-        />
-      {{/if}}
-    </div>
+    <ResponsiveVideo
+      @path={{@webinar.video.path}}
+      @variations={{@webinar.video.variations}}
+      @posters={{@webinar.video.posters}}
+    />
   </div>
 
   <div
