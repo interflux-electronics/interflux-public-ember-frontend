@@ -53,11 +53,19 @@ export default class WebinarModel extends Model {
   }
 
   get humanStartDate() {
-    return '16 Oct 2021'; // TODO
+    return this.startTime
+      ? new Date(this.startTime).toLocaleDateString('en-GB', {
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric'
+        })
+      : null;
   }
 
   get kebabStartDate() {
-    return '2021-10-16'; // TODO
+    return this.startTime
+      ? new Date(this.startTime).toLocaleDateString('sv')
+      : null;
   }
 
   get isoStartDate() {

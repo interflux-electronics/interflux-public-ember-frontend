@@ -7,26 +7,11 @@
   </h3>
 
   <div class='video'>
-    {{#if @webinar.image}}
-      <ResponsiveImage
-        @path={{@webinar.image.path}}
-        @variations={{@webinar.image.variations}}
-        @caption={{@webinar.image.caption}}
-        @alt={{@webinar.image.alt}}
-      />
-    {{/if}}
-
-    <div class='cta'>
-      {{#if @webinar.video}}
-        <Button
-          @route='webinars.watch'
-          @model={{@webinar.id}}
-          @text={{t 'Watch replay' 'webinars.5'}}
-          @icon='play'
-          @theme='primary medium orange icon-left'
-        />
-      {{/if}}
-    </div>
+    <ResponsiveVideo
+      @path={{@webinar.video.path}}
+      @variations={{@webinar.video.variations}}
+      @posters={{@webinar.video.posters}}
+    />
   </div>
 
   <div
@@ -35,11 +20,11 @@
     {{did-insert this.onInsertAccordion}}
   >
     <div class='content'>
-      <h4>{{t 'Who should watch' 'webinars.6'}}</h4>
-      {{markdown (t @webinar.audience 'webinars.15' @webinar.id)}}
-
       <h4>{{t 'Topic' 'webinars.7'}}</h4>
       {{markdown (t @webinar.topic 'webinars.16' @webinar.id)}}
+
+      <h4>{{t 'Who should watch' 'webinars.6'}}</h4>
+      {{markdown (t @webinar.audience 'webinars.15' @webinar.id)}}
 
       <h4>{{t 'Speaker' 'webinars.8'}}</h4>
       <div class='host'>
@@ -68,7 +53,7 @@
           @icon='cloud-download'
           @theme='primary medium green icon-left'
           @class='collapse'
-          @url='{{env "cdnHost"}}/{{@webinar.document.path}}.pdf'
+          @url='{{env "cdnHost"}}/{{@webinar.document.path}}-EN.pdf'
         />
       {{/if}}
     </div>

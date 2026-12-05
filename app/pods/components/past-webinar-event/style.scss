@@ -41,6 +41,7 @@ li.past-webinar-event {
   .video {
     position: relative;
     grid-area: video;
+    width: 100%;
     @include desktop-and-up {
       align-self: start;
       justify-self: end;
